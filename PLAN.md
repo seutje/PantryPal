@@ -928,6 +928,21 @@ Passed `cargo test --locked --lib mcp::`, `cargo test --locked --test mcp`,
 `git diff --check`. The child harness emitted Windows icon and WebView2
 shutdown warnings on stderr. The protocol exchange and process exit passed.
 
+### Version 0.3.0 preparation (2026-12-14)
+
+- [x] Align npm, Cargo, Tauri and both lockfiles for the MCP release and
+      verify the matching v0.3.0 tag name.
+
+Updated docs/releases.md. Dependencies are unchanged. Passed
+`npm run version:check -- v0.3.0`, `npm run build`,
+`cargo metadata --locked --offline --format-version 1 --no-deps`,
+`cargo fmt --all -- --check` and `cargo test --workspace --locked`
+(69 unit and 12 integration tests passed, three ignored entries).
+The first `npm run check` hit a five-second meal editor test timeout during
+concurrent compilation. The full rerun passed all 90 tests, lint, formatting
+and type checks. Phase 8 and the dashboard remain unchanged. Installer
+packaging, publication and production-feed acceptance remain pending.
+
 ## Future ideas — explicitly out of MVP
 
 - [ ] “What should we eat?” recommendations based on family ratings, last eaten, prep time, seasonality, and variety.
