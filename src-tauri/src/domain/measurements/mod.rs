@@ -4,7 +4,7 @@ use crate::error::{AppError, AppResult};
 use rational::{parse, Rational};
 use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(schemars::JsonSchema, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct MeasurementPreferences {
     pub mode: Mode,
@@ -13,14 +13,14 @@ pub struct MeasurementPreferences {
     pub decimal_places: u8,
     pub aggregate_compatible: bool,
 }
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(schemars::JsonSchema, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Mode {
     Mixed,
     Metric,
     Us,
 }
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(schemars::JsonSchema, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum CupConvention {
     Metric,
@@ -35,7 +35,7 @@ impl MeasurementPreferences {
         Ok(())
     }
 }
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(schemars::JsonSchema, Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct ConversionRequest {
     pub amount: String,
@@ -44,7 +44,7 @@ pub struct ConversionRequest {
     pub ingredient_id: Option<String>,
     pub purpose: Purpose,
 }
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(schemars::JsonSchema, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Purpose {
     Quantity,
@@ -67,7 +67,7 @@ pub struct ConversionRule {
     pub original_to_text: String,
     pub retired: bool,
 }
-#[derive(Debug, Deserialize)]
+#[derive(schemars::JsonSchema, Debug, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct RuleInput {
     pub ingredient_id: String,

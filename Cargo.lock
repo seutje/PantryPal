@@ -2525,6 +2525,7 @@ version = "0.2.3"
 dependencies = [
  "chrono",
  "reqwest",
+ "schemars 0.8.22",
  "serde",
  "serde_json",
  "sqlx",

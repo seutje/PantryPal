@@ -903,6 +903,31 @@ Rust tests/Clippy, installer packaging, remote publication and production-feed
 upgrade were not run for this version-only change. Phase 8 acceptance checkboxes
 and the phase dashboard remain unchanged; external acceptance remains pending.
 
+### Local MCP follow-up (2026-12-14)
+
+- [x] Expose the 50 desktop actions to a trusted local MCP client through
+      `pantrypal.exe --mcp`. Check command parity and schema field names.
+- [x] Exercise Windows stdio negotiation and discovery, ingredient creation
+      and alias lookup, fractional and unknown recipe quantities, stale edits,
+      confirmation, import review, duplicate action replay, scaled groceries
+      and persistence in an isolated database.
+
+ADR 0016 and README describe setup, trust and concurrent editing limitations.
+The first native test hit a missing Windows manifest in the library test
+runner. Moved it to the existing manifest-enabled integration harness and
+verified it over child-process pipes. No changes to remote permissions,
+SQLite schema or release acceptance. The phase dashboard remains unchanged.
+Live authenticated capture, clipboard operations, update installation and
+packaged client integration remain unverified through MCP.
+
+Passed `cargo test --locked --lib mcp::`, `cargo test --locked --test mcp`,
+`cargo test --workspace --locked`, `cargo fmt --all -- --check`,
+`cargo clippy --workspace --all-targets --locked -- -D warnings`,
+`cargo build --locked`, `npm test -- tests/security-config.test.ts`,
+`npx prettier --check PLAN.md README.md docs/adr/0016-local-mcp.md` and
+`git diff --check`. The child harness emitted Windows icon and WebView2
+shutdown warnings on stderr. The protocol exchange and process exit passed.
+
 ## Future ideas — explicitly out of MVP
 
 - [ ] “What should we eat?” recommendations based on family ratings, last eaten, prep time, seasonality, and variety.

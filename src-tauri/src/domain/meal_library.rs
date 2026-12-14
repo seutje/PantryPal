@@ -4,7 +4,7 @@ use super::{
     meals::{Meal, MealFieldValue},
 };
 use serde::{Deserialize, Serialize};
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(schemars::JsonSchema, Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct IngredientDraft {
     pub id: String,
@@ -16,7 +16,7 @@ pub struct IngredientDraft {
     pub note: String,
     pub optional: bool,
 }
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(schemars::JsonSchema, Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct MealDraft {
     pub title: String,
@@ -32,7 +32,7 @@ pub struct MealDraft {
     pub ingredients: Vec<IngredientDraft>,
     pub custom_fields: Vec<MealFieldValue>,
 }
-#[derive(Debug, Deserialize)]
+#[derive(schemars::JsonSchema, Debug, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct MealSearch {
     pub text: String,
@@ -43,21 +43,21 @@ pub struct MealSearch {
     pub cooked_from: Option<String>,
     pub cooked_to: Option<String>,
 }
-#[derive(Debug, Deserialize)]
+#[derive(schemars::JsonSchema, Debug, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum CookedFilter {
     Any,
     Never,
     Cooked,
 }
-#[derive(Debug, Deserialize)]
+#[derive(schemars::JsonSchema, Debug, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct FieldFilter {
     pub field_id: String,
     pub operator: FieldOperator,
     pub value: Option<FieldValue>,
 }
-#[derive(Debug, Deserialize)]
+#[derive(schemars::JsonSchema, Debug, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum FieldOperator {
     Equals,

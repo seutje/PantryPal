@@ -43,7 +43,7 @@ pub fn optional_id(value: &Option<String>) -> AppResult<()> {
 /// Exact stored amount, not a conversion engine. Keep the entered pair intact.
 /// Bounds keep every IPC integer exactly representable in JavaScript and leave
 /// headroom for checked arithmetic in the Phase 2 engine.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(schemars::JsonSchema, Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct Amount {
     pub numerator: i64,

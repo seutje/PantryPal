@@ -13,14 +13,14 @@ use crate::{
 };
 use serde::{Deserialize, Serialize};
 pub const MAX_PAYLOAD: usize = 262_144;
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(schemars::JsonSchema, Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ImportFormat {
     JsonLd,
     Manual,
     Website,
 }
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(schemars::JsonSchema, Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct ImportInput {
     pub source_url: String,

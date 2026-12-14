@@ -2,15 +2,24 @@ pub mod commands;
 pub mod domain;
 pub mod error;
 pub mod importers;
+pub mod mcp;
 pub mod persistence;
 pub mod services;
 
 pub fn run() {
+    let mcp = std::env::args_os().nth(1).is_some_and(|arg| arg == "--mcp");
+    launch(mcp, tauri::generate_context!());
+}
+
+fn launch(mcp: bool, mut context: tauri::Context<tauri::Wry>) {
     use tauri::Manager;
-    tauri::Builder::default()
+    if mcp {
+        context.config_mut().app.windows.clear();
+    }
+    let builder = tauri::Builder::default()
         .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(services::updates::UpdateState::default())
-        .setup(|app| {
+        .setup(move |app| {
             app.manage(services::browser::BrowserState::new(
                 app.path()
                     .app_data_dir()
@@ -25,8 +34,16 @@ pub fn run() {
                     tauri::async_runtime::block_on(persistence::Database::open(&directory))
                 });
             app.manage(persistence::StorageState(database));
+            if mcp {
+                mcp::start(app)?;
+            }
             Ok(())
-        })
+        });
+    if mcp {
+        builder.run(context).expect("failed to start PantryPal MCP");
+        return;
+    }
+    builder
         .invoke_handler(tauri::generate_handler![
             commands::get_app_info,
             commands::get_storage_status,
@@ -79,6 +96,6 @@ pub fn run() {
             commands::check_app_update,
             commands::install_app_update
         ])
-        .run(tauri::generate_context!())
+        .run(context)
         .expect("failed to run PantryPal");
 }

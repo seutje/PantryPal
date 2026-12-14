@@ -183,6 +183,11 @@ Normalize case, whitespace, plurals where safe, and common aliases; search canon
 
 ## 6. Proposed architecture
 
+The owner requested optional local agent access. Launching PantryPal with
+`--mcp` exposes the app's typed actions over standard input/output to a
+trusted client. The normal desktop requires no agent or connection.
+See [ADR 0016](docs/adr/0016-local-mcp.md) for permissions and concurrency.
+
 ```text
 pantrypal/
   AGENTS.md

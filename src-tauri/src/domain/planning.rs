@@ -66,7 +66,7 @@ pub fn amount_text(a: &Amount) -> String {
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(schemars::JsonSchema, Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "snake_case")]
 pub enum PlanStatus {
     Planned,
@@ -82,7 +82,7 @@ impl PlanStatus {
         }
     }
 }
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(schemars::JsonSchema, Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct PlanMutation {
     pub action_id: String,
@@ -90,33 +90,30 @@ pub struct PlanMutation {
     pub expected_revision: i64,
     pub operation: PlanOperation,
 }
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[serde(
-    tag = "kind",
-    rename_all = "snake_case",
-    rename_all_fields = "camelCase",
-    deny_unknown_fields
-)]
+#[derive(schemars::JsonSchema, Debug, Clone, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 pub enum PlanOperation {
+    #[serde(rename_all = "camelCase")]
     Add {
         entry_id: String,
         meal_id: String,
         local_date: Option<String>,
         servings: String,
     },
+    #[serde(rename_all = "camelCase")]
     Edit {
         entry_id: String,
         local_date: Option<String>,
         servings: String,
     },
+    #[serde(rename_all = "camelCase")]
     Reorder {
         local_date: Option<String>,
         entry_ids: Vec<String>,
     },
-    Remove {
-        entry_id: String,
-        confirmed: bool,
-    },
+    #[serde(rename_all = "camelCase")]
+    Remove { entry_id: String, confirmed: bool },
+    #[serde(rename_all = "camelCase")]
     SetStatus {
         entry_id: String,
         status: PlanStatus,
@@ -168,31 +165,29 @@ pub struct MealHistory {
     pub last_cooked: Option<String>,
     pub events: Vec<CookedEvent>,
 }
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(schemars::JsonSchema, Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct HistoryMutation {
     pub action_id: String,
     pub meal_id: String,
     pub operation: HistoryOperation,
 }
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[serde(
-    tag = "kind",
-    rename_all = "snake_case",
-    rename_all_fields = "camelCase",
-    deny_unknown_fields
-)]
+#[derive(schemars::JsonSchema, Debug, Clone, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 pub enum HistoryOperation {
+    #[serde(rename_all = "camelCase")]
     Record {
         event_id: String,
         local_date: String,
     },
+    #[serde(rename_all = "camelCase")]
     Correct {
         event_id: String,
         expected_revision: i64,
         local_date: String,
         confirmed: bool,
     },
+    #[serde(rename_all = "camelCase")]
     Undo {
         event_id: String,
         expected_revision: i64,

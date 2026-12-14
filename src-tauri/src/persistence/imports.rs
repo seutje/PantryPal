@@ -10,7 +10,7 @@ use crate::{
     services::meal_library::draft_input,
 };
 use serde::{Deserialize, Serialize};
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(schemars::JsonSchema, Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct ConfirmImport {
     pub action_id: String,

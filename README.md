@@ -20,6 +20,47 @@ and known limitations.
 
 For source setup, builds and tests, see [DEVELOPMENT.md](DEVELOPMENT.md).
 
+## Connect an AI agent (optional)
+
+Point a trusted MCP client's **stdio** server configuration at a PantryPal
+build that includes this feature. For example, after `cargo build --locked`
+in this checkout, a client using JSON configuration can use
+
+```json
+{
+  "mcpServers": {
+    "pantrypal": {
+      "command": "I:\\projects\\PantryPal\\target\\debug\\pantrypal.exe",
+      "args": ["--mcp"]
+    }
+  }
+}
+```
+
+Adjust the absolute path for your machine. Let the client start the process.
+No port, API key or running desktop window is needed. Ask the agent to read
+`get_storage_status` to verify the connection.
+
+**This grants access to your real household data.** The client may send tool
+results to its AI provider. Keep tool approvals on, especially for writes,
+website capture, clipboard access, restoration and installation. The client
+can supply confirmation flags. Close the desktop before agent edits and reopen
+it afterwards to see fresh data. Avoid concurrent edits.
+
+Try asking “Look up the ingredients for this recipe, show me any uncertain
+matches, then save it for four servings and read it back.” The agent should
+
+1. Use `search_ingredients` for names and aliases and `get_catalog` for unit
+   IDs. Use `create_ingredient` only for distinct missing items. Each new
+   ingredient saves immediately, even if the meal is cancelled.
+2. Use `save_meal_draft` with the returned ingredient IDs, unique line IDs,
+   original wording and amounts like `1 1/2`. Leave unknown amounts empty.
+   This saves the recipe immediately. For website imports, preview and review
+   before `confirm_recipe_import`. Handle website sign-in yourself.
+3. Use `get_meal` to verify the recipe. Edits require its current revision.
+   The same connection supports planning, cooking history, shopping, custom
+   fields, conversions, settings, backups and desktop actions.
+
 ## Everyday use
 
 - **Meals:** create or import recipes, retain original amounts and unknown quantities,

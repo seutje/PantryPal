@@ -10,7 +10,7 @@ use std::{
 pub fn schema_version() -> i64 {
     MIGRATOR.iter().last().expect("embedded migrations").version
 }
-#[derive(Clone, Copy, Deserialize, Serialize)]
+#[derive(schemars::JsonSchema, Clone, Copy, Deserialize, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum RestoreMode {
     Merge,

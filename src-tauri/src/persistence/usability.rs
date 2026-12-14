@@ -1,7 +1,7 @@
 use super::Database;
 use crate::error::{AppError, AppResult};
 use serde::{Deserialize, Serialize};
-#[derive(Serialize, Deserialize)]
+#[derive(schemars::JsonSchema, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct UsabilityPreferences {
     pub clipboard_url_prefill: bool,

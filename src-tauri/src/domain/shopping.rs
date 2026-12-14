@@ -90,7 +90,7 @@ pub struct DisplayItem {
     pub alternatives: Vec<String>,
     pub section: String,
 }
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(schemars::JsonSchema, Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct ShoppingMutation {
     pub action_id: String,
@@ -98,15 +98,11 @@ pub struct ShoppingMutation {
     pub expected_revision: i64,
     pub operation: ShoppingOperation,
 }
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[serde(
-    tag = "kind",
-    rename_all = "snake_case",
-    rename_all_fields = "camelCase",
-    deny_unknown_fields
-)]
+#[derive(schemars::JsonSchema, Debug, Clone, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 pub enum ShoppingOperation {
     Refresh,
+    #[serde(rename_all = "camelCase")]
     Manual {
         item_id: String,
         label: String,
@@ -114,19 +110,23 @@ pub enum ShoppingOperation {
         unit_id: Option<String>,
         section_id: Option<String>,
     },
+    #[serde(rename_all = "camelCase")]
     Adjust {
         item_id: String,
         amount: String,
         unit_id: Option<String>,
     },
+    #[serde(rename_all = "camelCase")]
     Reset {
         item_id: String,
         confirmed: bool,
     },
+    #[serde(rename_all = "camelCase")]
     Check {
         item_id: String,
         checked: bool,
     },
+    #[serde(rename_all = "camelCase")]
     Exclude {
         item_id: String,
         excluded: bool,
